@@ -1,6 +1,0 @@
-{
-  "showSystemTray": true,
-  "hideOnClose": true,
-  "startToTray": true,
-  "activationShortcut": "CmdOrControl+Shift+D"
-}
