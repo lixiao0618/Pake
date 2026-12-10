@@ -224,10 +224,6 @@ jobs:
 
           if ($env:INPUT_NEW_WINDOW -eq "true") {
             $args += "--new-window"
-            $args += "--show-system-tray"
-            $args += "--hide-on-close"
-            $args += "--start-to-tray"
-            $args += "--activation-shortcut", "CmdOrControl+Shift+D"
           }
 
           # Native Windows ARM64 runner builds the aarch64-pc-windows-msvc target;
@@ -236,6 +232,11 @@ jobs:
           if ($isArm64) {
             $args += "--targets", "arm64"
           }
+
+          $args += "--show-system-tray"
+          $args += "--hide-on-close"
+          $args += "--start-to-tray"
+          $args += "--activation-shortcut", "CmdOrControl+Shift+P"
 
           Write-Host "Running: node dist/cli.js $($args -join ' ')"
           node dist/cli.js $args
