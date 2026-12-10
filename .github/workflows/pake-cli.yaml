@@ -224,6 +224,10 @@ jobs:
 
           if ($env:INPUT_NEW_WINDOW -eq "true") {
             $args += "--new-window"
+            $args += "--show-system-tray"
+            $args += "--hide-on-close"
+            $args += "--start-to-tray"
+            $args += "--activation-shortcut", "CmdOrControl+Shift+D"
           }
 
           # Native Windows ARM64 runner builds the aarch64-pc-windows-msvc target;
